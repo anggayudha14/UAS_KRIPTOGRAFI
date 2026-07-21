@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}CryptoLab — Simulasi Algoritma Kriptografi{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">SIMULASI ENKRIPSI &amp; DEKRIPSI &middot; STEP-BY-STEP</p>
+    <h1 class="hero-title" id="heroTitle" data-text="CRYPTOLAB">CRYPTOLAB</h1>
+    <p class="hero-desc">
+      Aplikasi web untuk mensimulasikan proses enkripsi dan dekripsi empat algoritma
+      kriptografi kunci-simetris &mdash; <strong>DES</strong>, <strong>S-DES</strong>,
+      <strong>AES</strong>, dan <strong>S-AES</strong> &mdash; lengkap dengan tahapan
+      perhitungan rinci di setiap langkahnya, sehingga dapat digunakan untuk memverifikasi
+      hasil perhitungan manual.
+    </p>
+    <div class="hero-actions">
+      <a href="#modules" class="btn btn-primary">Pilih Modul Algoritma</a>
+    </div>
+  </div>
+  <div class="hero-stream" aria-hidden="true" id="heroStream"></div>
+</section>
+
+<section class="modules" id="modules">
+  <div class="section-head">
+    <h2>Modul Simulasi</h2>
+    <p>Setiap modul menampilkan pembentukan key, seluruh tahapan ronde, dan opsi untuk
+       menampilkan atau menyembunyikan detail penyelesaian.</p>
+  </div>
+
+  <div class="module-grid">
+
+    <a class="module-card" href="{{ url_for('page_des') }}">
+      <div class="module-card-top">
+        <span class="module-tag">Feistel &middot; 16 Ronde</span>
+        <span class="module-bits">
+          <span class="bitbox">6</span><span class="bitbox">4</span>
+          <span class="bit-label">bit</span>
+        </span>
+      </div>
+      <h3>DES</h3>
+      <p>Data Encryption Standard. Blok 64-bit, key 64-bit, 16 ronde Feistel dengan 8 S-Box.</p>
+      <span class="module-cta">Buka simulasi &rarr;</span>
+    </a>
+
+    <a class="module-card" href="{{ url_for('page_sdes') }}">
+      <div class="module-card-top">
+        <span class="module-tag">Feistel &middot; 2 Ronde</span>
+        <span class="module-bits">
+          <span class="bitbox">8</span>
+          <span class="bit-label">bit</span>
+        </span>
+      </div>
+      <h3>S-DES</h3>
+      <p>Simplified DES. Blok 8-bit, key 10-bit &mdash; versi ringkas DES untuk pembelajaran.</p>
+      <span class="module-cta">Buka simulasi &rarr;</span>
+    </a>
+
+    <a class="module-card" href="{{ url_for('page_aes') }}">
+      <div class="module-card-top">
+        <span class="module-tag">SPN &middot; 10 Ronde</span>
+        <span class="module-bits">
+          <span class="bitbox">128</span>
+          <span class="bit-label">bit</span>
+        </span>
+      </div>
+      <h3>AES-128</h3>
+      <p>Advanced Encryption Standard. State 4&times;4 byte, 10 ronde SubBytes/ShiftRows/MixColumns/AddRoundKey.</p>
+      <span class="module-cta">Buka simulasi &rarr;</span>
+    </a>
+
+    <a class="module-card" href="{{ url_for('page_saes') }}">
+      <div class="module-card-top">
+        <span class="module-tag">SPN &middot; 2 Ronde</span>
+        <span class="module-bits">
+          <span class="bitbox">16</span>
+          <span class="bit-label">bit</span>
+        </span>
+      </div>
+      <h3>S-AES</h3>
+      <p>Simplified AES. State 2&times;2 nibble, key 16-bit &mdash; versi ringkas AES untuk pembelajaran.</p>
+      <span class="module-cta">Buka simulasi &rarr;</span>
+    </a>
+
+  </div>
+</section>
+
+<section class="how">
+  <div class="section-head">
+    <h2>Cara Kerja Simulasi</h2>
+  </div>
+  <div class="how-grid">
+    <div class="how-step">
+      <span class="how-index">Input</span>
+      <p>Masukkan plaintext/ciphertext dan key sesuai panjang bit algoritma, lalu pilih mode Enkripsi atau Dekripsi.</p>
+    </div>
+    <div class="how-step">
+      <span class="how-index">Proses</span>
+      <p>Sistem menghitung pembentukan subkey/round key dan seluruh tahapan ronde secara otomatis.</p>
+    </div>
+    <div class="how-step">
+      <span class="how-index">Solusi</span>
+      <p>Tampilkan detail setiap langkah untuk memverifikasi hasil terhadap perhitungan manual.</p>
+    </div>
+    <div class="how-step">
+      <span class="how-index">Hasil</span>
+      <p>Hasil akhir ciphertext/plaintext ditampilkan jelas per-bit, nibble, atau byte.</p>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_head %}
+<script src="{{ url_for('static', filename='js/landing.js') }}" defer></script>
+{% endblock %}

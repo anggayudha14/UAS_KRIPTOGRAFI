@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}CryptoLab{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% block extra_head %}{% endblock %}
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+<header class="site-header">
+  <a class="brand" href="{{ url_for('index') }}">
+    <span class="brand-mark">01</span>
+    <span class="brand-name">Crypto<em>Lab</em></span>
+  </a>
+  <nav class="site-nav">
+    <a href="{{ url_for('page_des') }}" class="{{ 'active' if active=='des' else '' }}">DES</a>
+    <a href="{{ url_for('page_sdes') }}" class="{{ 'active' if active=='sdes' else '' }}">S-DES</a>
+    <a href="{{ url_for('page_aes') }}" class="{{ 'active' if active=='aes' else '' }}">AES</a>
+    <a href="{{ url_for('page_saes') }}" class="{{ 'active' if active=='saes' else '' }}">S-AES</a>
+  </nav>
+</header>
+
+<main>
+{% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <p>UAS Kriptografi &mdash; Web Simulasi Algoritma DES / S-DES / AES / S-AES</p>
+</footer>
+</body>
+</html>

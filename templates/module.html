@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — CryptoLab{% endblock %}
+{% block content %}
+
+<section class="module-page" data-algo="{{ algo }}" data-block-len="{{ block_len }}" data-key-len="{{ key_len }}">
+  <div class="module-header">
+    <p class="eyebrow">MODUL SIMULASI</p>
+    <h1>{{ title }}</h1>
+    <p class="module-subtitle">{{ subtitle }}</p>
+  </div>
+
+  <div class="workspace">
+    <form class="panel form-panel" id="cryptoForm">
+      <div class="field">
+        <label for="inputText">Plaintext / Ciphertext</label>
+        <input type="text" id="inputText" class="mono-input" placeholder="Masukkan {{ block_len }}-bit ({{ input_format }})" autocomplete="off">
+        <span class="field-hint">{{ block_len }} bit &middot; {{ input_format }}</span>
+      </div>
+
+      <div class="field">
+        <label for="inputKey">Key</label>
+        <input type="text" id="inputKey" class="mono-input" placeholder="Masukkan key {{ key_len }}-bit" autocomplete="off">
+        <span class="field-hint">{{ key_len }} bit</span>
+      </div>
+
+      <div class="field">
+        <span class="field-label-static">Mode</span>
+        <div class="mode-toggle">
+          <label class="mode-option">
+            <input type="radio" name="mode" value="encrypt" checked>
+            <span>Enkripsi</span>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="mode" value="decrypt">
+            <span>Dekripsi</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" id="submitBtn">Submit</button>
+        <button type="button" class="btn btn-ghost" id="resetBtn">Reset</button>
+      </div>
+
+      <p class="form-error" id="formError" hidden></p>
+    </form>
+
+    <div class="panel result-panel">
+      <div class="result-head">
+        <span class="field-label-static">Hasil</span>
+        <span class="result-mode-badge" id="resultModeBadge"></span>
+      </div>
+      <div class="result-box" id="resultBox">
+        <span class="result-placeholder">Hasil akan tampil di sini setelah Submit.</span>
+      </div>
+
+      <button type="button" class="solution-toggle" id="solutionToggle" hidden>
+        <span>Tampilkan Solusi Penyelesaian</span>
+        <span class="chevron">&darr;</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="solution-panel" id="solutionPanel" hidden>
+    <div class="solution-section" id="keySection">
+      <h2>1. Pembentukan Key / Subkey</h2>
+      <div class="steps" id="keySteps"></div>
+    </div>
+    <div class="solution-section" id="mainSection">
+      <h2>2. Tahapan Enkripsi / Dekripsi</h2>
+      <div class="steps" id="mainSteps"></div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_head %}
+<script src="{{ url_for('static', filename='js/module.js') }}" defer></script>
+{% endblock %}
